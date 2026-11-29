@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aetorel Partners | IT & Software Consulting</title>
+  <meta name="description" content="Aetorel Partners provides enterprise software architecture, cloud infrastructure, and digital engineering consulting." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-hover: #1e293b;
+      --border: #1f2937;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 100px 0 84px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 60%);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 820px;
+      margin: 0 auto 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Box */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 1.9rem;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 12px 24px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .contact-email:hover {
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    /* Footer */
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 72px 0 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Aetorel <span>Partners</span></a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">IT &amp; Software Engineering Consulting</div>
+        <h1>Modern Software Architecture &amp; Cloud Transformation</h1>
+        <p>
+          Aetorel Partners helps organizations design resilient systems, modernize legacy infrastructure, and accelerate custom software delivery.
+        </p>
+        <div class="cta-group">
+          <a href="#contact" class="btn btn-primary">Schedule a Consultation</a>
+          <a href="#services" class="btn btn-secondary">Explore Capabilities</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <h2>Core Consulting Services</h2>
+          <p>Practical engineering leadership and hands-on execution across the software lifecycle.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>Custom Software Development</h3>
+            <p>End-to-end design and engineering of scalable web applications, APIs, and distributed backend platforms tailored to your business workflows.</p>
+          </div>
+          <div class="card">
+            <h3>Cloud &amp; DevOps Architecture</h3>
+            <p>Cloud migration, Kubernetes orchestration, CI/CD automation, and infrastructure-as-code across AWS, Azure, and Google Cloud.</p>
+          </div>
+          <div class="card">
+            <h3>Legacy System Modernization</h3>
+            <p>Zero-downtime refactoring of monolithic systems into modular, maintainable architectures without disrupting daily operations.</p>
+          </div>
+          <div class="card">
+            <h3>Data &amp; AI Integration</h3>
+            <p>High-throughput data pipelines, graph and relational database optimization, and practical enterprise AI workflow integration.</p>
+          </div>
+          <div class="card">
+            <h3>Technical Advisory &amp; Audits</h3>
+            <p>Architecture reviews, security posture assessments, performance bottleneck remediation, and technical due diligence.</p>
+          </div>
+          <div class="card">
+            <h3>Dedicated Engineering Teams</h3>
+            <p>Senior software engineers, cloud architects, and DevOps specialists embedded directly alongside your internal product teams.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="container">
+        <div class="section-header">
+          <h2>How We Engage</h2>
+          <p>Transparent delivery built around measurable technical outcomes.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>01. Discovery &amp; Blueprint</h3>
+            <p>We audit your existing stack, clarify business constraints, and deliver a concrete technical roadmap with clear milestones.</p>
+          </div>
+          <div class="card">
+            <h3>02. Iterative Execution</h3>
+            <p>Short sprint cycles with production-ready code, automated testing, and full documentation from day one.</p>
+          </div>
+          <div class="card">
+            <h3>03. Knowledge Transfer</h3>
+            <p>We ensure your internal teams own every line of code, deployment pipeline, and runbook with zero vendor lock-in.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h2>Start a Conversation</h2>
+          <p>
+            Planning a new platform, cloud migration, or architecture overhaul? Reach out directly to discuss your project requirements.
+          </p>
+          <a href="mailto:bhargavim@aetorel.com" class="contact-email">bhargavim@aetorel.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Aetorel Partners. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
