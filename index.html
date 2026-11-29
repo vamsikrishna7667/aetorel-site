@@ -129,6 +129,7 @@
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.95rem;
+      border: none;
       transition: all 0.2s ease;
       cursor: pointer;
     }
@@ -204,39 +205,109 @@
       font-size: 0.95rem;
     }
 
-    /* Contact Box */
-    .contact-box {
+    /* Two-Column Contact Layout */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-col h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+    }
+
+    .contact-subtext {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+
+    .dept-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .dept-btn {
+      display: block;
+      text-align: center;
+      padding: 16px 20px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 48px 32px;
-      text-align: center;
-    }
-
-    .contact-box h2 {
-      font-size: 1.9rem;
-      margin-bottom: 12px;
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      max-width: 540px;
-      margin: 0 auto 28px;
-    }
-
-    .contact-email {
-      display: inline-block;
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--accent);
-      padding: 12px 24px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 8px;
-      background: rgba(56, 189, 248, 0.08);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      transition: all 0.2s ease;
     }
 
-    .contact-email:hover {
-      background: rgba(56, 189, 248, 0.16);
+    .dept-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .direct-email-note {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .direct-email-note a {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .direct-email-note a:hover {
+      text-decoration: underline;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      margin-top: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
     }
 
     /* Footer */
@@ -245,6 +316,13 @@
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 640px) {
@@ -329,38 +407,3 @@
         <div class="grid">
           <div class="card">
             <h3>01. Discovery &amp; Blueprint</h3>
-            <p>We audit your existing stack, clarify business constraints, and deliver a concrete technical roadmap with clear milestones.</p>
-          </div>
-          <div class="card">
-            <h3>02. Iterative Execution</h3>
-            <p>Short sprint cycles with production-ready code, automated testing, and full documentation from day one.</p>
-          </div>
-          <div class="card">
-            <h3>03. Knowledge Transfer</h3>
-            <p>We ensure your internal teams own every line of code, deployment pipeline, and runbook with zero vendor lock-in.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="contact-box">
-          <h2>Start a Conversation</h2>
-          <p>
-            Planning a new platform, cloud migration, or architecture overhaul? Reach out directly to discuss your project requirements.
-          </p>
-          <a href="mailto:bhargavim@aetorel.com" class="contact-email">bhargavim@aetorel.com</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      &copy; 2026 Aetorel Partners. All rights reserved.
-    </div>
-  </footer>
-
-</body>
-</html>
